@@ -560,14 +560,7 @@ export default function RegistrationForm({ representante }: RegistrationFormProp
         planName = `${operator} - ${selectedPlan.name}`
       }
 
-      let formaEnvio = ''
-      if (formData.typeFrete === 'Carta') {
-        formaEnvio = 'Carta Registrada'
-      } else if (formData.typeFrete === 'semFrete') {
-        formaEnvio = 'Retirar na Associação'
-      } else if (formData.typeFrete === 'eSim') {
-        formaEnvio = 'eSim'
-      }
+      const formaEnvio = SHIPPING_OPTIONS.find((option) => option.id === formData.typeFrete)?.label ?? ""
 
       const webhookData = {
         nome: formData.name,
@@ -580,6 +573,7 @@ export default function RegistrationForm({ representante }: RegistrationFormProp
         plan_id: formData.plan_id,
         tipo_chip: formData.typeChip,
         forma_envio: formaEnvio,
+        typeFrete: formData.typeFrete,
         cep: formData.cep,
         endereco: formData.street,
         numero: formData.number,
